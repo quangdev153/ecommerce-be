@@ -11,11 +11,14 @@ import ecommerce.common.dto.ApiResponse;
 import ecommerce.common.dto.PageDTO;
 import ecommerce.common.exception.BusinessException;
 
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -115,7 +118,29 @@ public class AuthController {
         return ApiResponse.success(null,"default-address-success");
     }
 
+    @PostMapping("/forgot")
+    public ApiResponse<Void> forgotPassword(@RequestBody Map<String,String> request){
+        String email = request.get("email");
+        if(email==null || email.isEmpty()){
+            throw new BusinessException("email-invalid");
+        }
+        authService.forgotPassword(email);
+        return ApiResponse.success(null,"forgot-password-success");
+    }
 
+    @Data
+    public static class PasswordResetRequest{
+        private String token;
+        private String newPassword;
+    }
 
+    @PostMapping("/change-password")
+    public ApiResponse<Void> changePassword(@RequestBody PasswordResetRequest request){
+        if(request.getToken()==null || request.getNewPassword()==null || request.getNewPassword().isEmpty() || request.getToken().isEmpty()){
+            throw new BusinessException("token-invalid or password-null");
+        }
+        authService.changePassword(request);
+        return ApiResponse.success(null,"change-password-success");
+    }
 
 }
