@@ -10,8 +10,7 @@ import ecommerce.authservice.util.CookieUtil;
 import ecommerce.common.dto.ApiResponse;
 import ecommerce.common.dto.PageDTO;
 import ecommerce.common.exception.BusinessException;
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;

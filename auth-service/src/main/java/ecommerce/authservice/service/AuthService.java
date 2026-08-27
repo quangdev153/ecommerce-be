@@ -3,7 +3,6 @@ package ecommerce.authservice.service;
 
 import ecommerce.authservice.dto.UserDTO;
 import ecommerce.authservice.entity.User;
-import com.example.userservice.repository.UserRepository;
 import ecommerce.authservice.dto.AuthDTO;
 import ecommerce.authservice.entity.RefreshToken;
 import ecommerce.authservice.repository.RefreshTokenRepository;
@@ -20,7 +19,7 @@ import org.springframework.stereotype.Service;
 public class AuthService {
 
     private final JWTUtil jwtUtil;
-    private final UserRepository userRepository;
+    private final ecommerce.authservice.repository.UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final RefreshTokenService refreshTokenService;
