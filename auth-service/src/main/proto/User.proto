@@ -1,0 +1,36 @@
+syntax= "proto3";
+
+option java_multiple_files=true;
+option java_package= "ecommerce.grpc.user";
+
+message GetUserIdsRequest{
+  repeated int64 id = 1;
+}
+
+message UserResponse{
+  int64 id = 1;
+  string fullname= 2;
+  string avatar= 3;
+}
+
+message GetUsersIdsResponse {
+  repeated UserResponse users = 1;
+}
+
+
+message GetAddressByIdRequest{
+  int64 addressId = 1;
+}
+
+message AddressGrpcDTO{
+  int64 id=1;
+  string ownerName=2;
+  string phone=3;
+  string fullAddress =4;
+}
+
+
+service UserGrpcService{
+  rpc GetUserByIds(GetUserIdsRequest) returns (GetUsersIdsResponse);
+  rpc GetAddressById(GetAddressByIdRequest) returns (AddressGrpcDTO);
+}

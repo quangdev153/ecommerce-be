@@ -1,12 +1,14 @@
 package ecommerce.authservice.controller;
 
 
+import ecommerce.authservice.dto.AddressDTO;
 import ecommerce.authservice.dto.UserDTO;
 import ecommerce.authservice.dto.AuthDTO;
 import ecommerce.authservice.service.AuthService;
 import ecommerce.authservice.service.UserService;
 import ecommerce.authservice.util.CookieUtil;
 import ecommerce.common.dto.ApiResponse;
+import ecommerce.common.dto.PageDTO;
 import ecommerce.common.exception.BusinessException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -78,23 +80,43 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ApiResponse<UserDTO> getUser(HttpServletRequest request) {
-        String token = null;
-        String authHeader = request.getHeader("Authorization");
-        if(authHeader != null  && authHeader.startsWith("Bearer ")){
-            token = authHeader.substring(7);
-        } else if (request.getCookies() != null) {
-            for(Cookie cookie : request.getCookies()){
-                if("Qshop_token".equals(cookie.getName())){
-                    token = cookie.getValue();
-                    break;
-                }
-            }
-        }
-
-        return ApiResponse.success(userService.getUser(token),"get-user-success");
+    public ApiResponse<UserDTO> getUser(@RequestHeader(name = "X-User-Id") Long userId) {
+        return ApiResponse.success(userService.getUser(userId),"get-user-success");
 
     }
+
+    @GetMapping("/me/addresses")
+    public ApiResponse<PageDTO<AddressDTO>> getAllAddresses(@RequestHeader(name = "X-User-Id") Long userId,
+                                                            @RequestParam(defaultValue = "1") int page,
+                                                            @RequestParam(defaultValue = "10") int size
+                                                            ) {
+
+        return ApiResponse.success(userService.getAllAddressByUser(userId,page,size),"get-all-address-sucess");
+    }
+
+    @PostMapping("/me/addresses")
+    public ApiResponse<AddressDTO> createAddress(@RequestHeader(name = "X-User-Id") Long userId,@RequestBody AddressDTO addressDTO){
+        return ApiResponse.success(userService.createAddress(userId,addressDTO),"create-address-success");
+    }
+
+    @PutMapping("/me/addresses/{id} ")
+    public ApiResponse<AddressDTO> updateAddress(@RequestHeader(name = "X-User-Id") Long userId,@PathVariable Long id,@RequestBody AddressDTO addressDTO){
+        return ApiResponse.success(userService.updateAddress(userId,id, addressDTO),"update-address-success");
+    }
+
+    @DeleteMapping("/me/addresses/{id}")
+    public ApiResponse<Void> deleteAddress(@RequestHeader(name = "X-User-Id") Long userId,@PathVariable Long id){
+        userService.deleteAddress(userId,id);
+        return ApiResponse.success(null,"delete-address-success");
+    }
+
+    @PutMapping("/me/addresses/{id}/default")
+    public ApiResponse<Void> defaultAddress(@PathVariable Long id, @RequestHeader(name = "X-User-Id") Long userId){
+        userService.defaultAddress(id,userId);
+        return ApiResponse.success(null,"default-address-success");
+    }
+
+
 
 
 }
