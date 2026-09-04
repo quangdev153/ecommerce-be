@@ -15,6 +15,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -92,6 +93,43 @@ public class ChatService {
             log.info("Lưu thành công tin nhắn vào db");
 
             simpMessagingTemplate.convertAndSendToUser(String.valueOf(receiverId),"/queue/messages",message1);
+
+    }
+
+    @Transactional
+    public void receivedMessageImage(Long senderId, Long receiverId, List<String> messages, String type){
+        Optional<Conversation> exitsConver = conversationRepository.findByParticipantsContainingAndParticipantsContaining(senderId,receiverId);
+        Conversation conversation;
+        if(exitsConver.isPresent()){
+            conversation = exitsConver.get();
+        }
+        else{
+            conversation= Conversation.builder()
+                    .participants(List.of(senderId,receiverId))
+                    .build();
+            conversationRepository.save(conversation);
+            log.info("Tạo cuộc hội thoại mới thành công");
+        }
+
+        conversation.setLastMessage(messages.get(messages.size()-1));
+        conversation.setUpdatedAt(new Date());
+        conversationRepository.save(conversation);
+        List<Message> message2 = new ArrayList<>();
+        for(String message:messages){
+            Message message1 = Message.builder()
+                    .isRead(false)
+                    .senderId(senderId)
+                    .conversationId(conversation.getId())
+                    .type(type)
+                    .createdAt(new Date())
+                    .content(message)
+                    .build();
+            messageRepository.save(message1);
+            message2.add(message1);
+        }
+        simpMessagingTemplate.convertAndSendToUser(String.valueOf(receiverId),"/queue/messages",message2);
+        log.info("Lưu thành công tin nhắn vào db");
+
 
     }
 

@@ -8,6 +8,8 @@ import ecommerce.common.dto.PageDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @RequiredArgsConstructor
@@ -35,4 +37,9 @@ public class ChatController {
         chatService.readMessage(messageId);
         return ApiResponse.success(null,"read-message-success");
     }
+
+//    @PostMapping("/messages")
+//    public ApiResponse<Void> giveMessageImage(List<String> urls){
+//        chatService
+//    }
 }

@@ -1,0 +1,84 @@
+server:
+  port: 8080
+
+
+jwt:
+  secret: v6Q7P2N9mX4zR1tB8uK3fV5hJ0yL7wQ9aC2sD4nG6xF=
+  expiration: 3600000
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+          - id: auth-service
+            uri: http://localhost:8081
+            predicates:
+              - Path=/api/auth/**
+            filters:
+              - RemoveRequestHeader=Cookie
+              - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
+              - DedupeResponseHeader=Access-Control-Allow-Credentials, RETAIN_FIRST
+
+          - id: product-service
+            uri: http://localhost:8082
+            predicates:
+              - Path=/api/products/**
+
+          - id: cart-service
+            uri: http://localhost:8083
+            predicates:
+              - Path=/api/cart/**
+
+          - id: order-service
+            uri: http://localhost:8084
+            predicates:
+              - Path=/api/orders/**
+
+          - id: notification-service
+            uri: http://localhost:8085
+            predicates:
+              - Path=/api/notifications/**
+
+          - id: chat-service
+            uri: http://localhost:8086
+            predicates:
+              - Path=/api/chat/**
+
+          - id: storage-service
+            uri: http://localost:8087
+            predicates:
+              - Path=/api/upload/**
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+logging:
+  level:
+    ecommerce.apigateway: DEBUG
+    org.springframework.cloud.gateway: INFO
+
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 60s
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000

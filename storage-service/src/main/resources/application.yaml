@@ -1,0 +1,23 @@
+
+spring:
+  application:
+    name: storage-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/product_db
+    username: postgres
+    password: 12345678
+
+
+server:
+  port: 8087
+
+
+Cloudinary:
+  cloud-name: djneadbxm
+  api-key: 941379314613467
+  api-secret: ICyZk6V7MdZtnhbzk2AxzE0OyTI
+
+
+
+

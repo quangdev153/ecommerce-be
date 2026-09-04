@@ -1,0 +1,55 @@
+syntax="proto3";
+
+option java_multiple_files=true;
+option java_package= "ecommerce.grpc.product";
+
+//lay sản phẩm
+message GetVariantsByIdsRequest{
+  repeated int64 variantIds = 1;
+}
+
+message VariantDTO{
+  int64 id =1;
+  string name=2;
+  double price = 3;
+  string image=4;
+  int32 stock =5;
+  int64 shopId=6;
+}
+
+message GetVariantsByIdsResponse{
+  repeated VariantDTO variants =1;
+}
+// trư so luong
+message GetQuantityVariantRequest{
+  int64 variantId = 1;
+  int32 quantity = 2;
+}
+
+message GetQuantityVariantResponse{
+
+}
+//
+
+//App voucher
+message GetVoucherRequest{
+  int64 shopId = 1;
+  string code =2;
+  double orderAmount =3;
+}
+
+message GetVoucherResponse{
+  bool valid =1;
+  double discountAmount =2;
+  string message=3;
+}
+//
+
+service ProductGrpcService{
+  rpc GetVariantsByIds(GetVariantsByIdsRequest) returns (GetVariantsByIdsResponse);
+  rpc DeductQuantity(GetQuantityVariantRequest) returns (GetQuantityVariantResponse);
+  rpc DiscountVoucher (GetVoucherRequest) returns (GetVoucherResponse);
+}
+
+
+

@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: common
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce
+    username: postgres
+    password: 12345678
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  secret: v6Q7P2N9mX4zR1tB8uK3fV5hJ0yL7wQ9aC2sD4nG6xF=
+  expiration: 3600000
+
+
+
+
+
+
+

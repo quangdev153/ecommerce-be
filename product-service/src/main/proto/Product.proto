@@ -1,0 +1,69 @@
+syntax ="proto3";
+
+option java_multiple_files=true;
+option java_package="ecommerce.grpc.product";
+
+message GetProductVariantRequest{
+  repeated int64 ids = 1;
+}
+
+message ProductVariantDTO{
+  int64 id=1;
+  string name=2;
+  double price=3;
+  string imgUrl =4;
+  int64 stock =5;
+}
+
+message GetProductVariantResponse{
+  repeated ProductVariantDTO variants =1;
+}
+
+message GetVariantsByIdsRequest{
+  repeated int64 variantIds = 1;
+}
+
+message VariantDTO{
+  int64 id =1;
+  string name=2;
+  double price = 3;
+  string image=4;
+  int32 stock =5;
+  int64 shopId=6;
+}
+
+message GetVariantsByIdsResponse{
+  repeated VariantDTO variants =1;
+}
+//Trừ số lượng
+message GetQuantityVariantRequest{
+  int64 variantId = 1;
+  int32 quantity = 2;
+}
+
+message GetQuantityVariantResponse{
+
+}
+//
+
+
+//App voucher
+message GetVoucherRequest{
+  int64 shopId = 1;
+  string code =2;
+  double orderAmount =3;
+}
+
+message GetVoucherResponse{
+  bool valid =1;
+  double discountAmount =2;
+  string message=3;
+}
+//
+
+service ProductGrpcService{
+  rpc GetVariantByIds(GetProductVariantRequest) returns (GetProductVariantResponse);
+  rpc GetVariantsByIds(GetVariantsByIdsRequest) returns (GetVariantsByIdsResponse);
+  rpc DeductQuantity(GetQuantityVariantRequest) returns (GetQuantityVariantResponse);
+  rpc DiscountVoucher (GetVoucherRequest) returns (GetVoucherResponse);
+}

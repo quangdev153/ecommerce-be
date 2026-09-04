@@ -1,0 +1,26 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: cart-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecommerce_cart_db
+    username: postgres
+    password: 12345678
+
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+grpc:
+  client:
+    product-service:
+      address: static://localhost:9092
+      negotiation-type: plaintext
+  server:
+    port: 9094
+

@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Delegate;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -27,5 +28,8 @@ public class BaseEntity {
     @UpdateTimestamp
     @Column(name="updated_at", updatable=false)
     private LocalDateTime updatedAt;
+
+    @Column(name="is_deleted")
+    private Boolean isDeleted;
 
 }

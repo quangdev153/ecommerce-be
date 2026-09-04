@@ -1,0 +1,21 @@
+syntax= "proto3";
+
+option java_multiple_files=true;
+option java_package= "ecommerce.grpc.user";
+
+message GetAddressByIdRequest{
+  int64 addressId = 1;
+}
+
+message AddressGrpcDTO{
+  int64 id=1;
+  string ownerName=2;
+  string phone=3;
+  string fullAddress =4;
+}
+
+service UserGrpcService{
+  rpc GetAddressById(GetAddressByIdRequest) returns (AddressGrpcDTO);
+}
+
+

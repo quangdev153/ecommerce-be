@@ -10,12 +10,16 @@ import ecommerce.authservice.mapper.UserMapper;
 import ecommerce.authservice.repository.AddressRepository;
 import ecommerce.authservice.repository.UserRepository;
 import ecommerce.common.dto.PageDTO;
+import ecommerce.common.exception.BusinessException;
 import ecommerce.common.security.JWTUtil;
 import ecommerce.common.exception.ResourceNotFoundException;
+import jakarta.persistence.Column;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,12 +27,14 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserService {
 
     private final UserMapper userMapper;
     private final UserRepository userRepository;
     private final AddressRepository addressRepository;
     private final AddressMapper addressMapper;
+    private final PasswordEncoder passwordEncoder;
 
 
     @Transactional
@@ -110,6 +116,34 @@ public class UserService {
         addressRepository.save(newAddress);
     }
 
+    @Transactional
+    public void updateUser(Long userId, UserDTO request){
+        User user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("user-not-found"));
+        user.setFullname(request.getFullname());
+        user.setEmail(request.getEmail());
+        user.setPhone(request.getPhone());
+        user.setUsername(request.getUsername());
+        user.setGender(request.getGender());
+       userRepository.save(user);
+    }
+
+    @Transactional
+    public void updateAva(Long userId, String url){
+        User user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("user-not-found"));
+        user.setAvatar(url);
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public void updatePass(Long userId, String oldPassword, String newPassword){
+        User user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("user-not-found"));
+        if(!passwordEncoder.encode(oldPassword).equalsIgnoreCase(user.getPassword())){
+           throw new BusinessException("Mật khẩu cũ không đúng, mời nhập lại");
+        }
+        user.setPassword(passwordEncoder.encode(newPassword));
+        log.info("Thay đổi mkhau thành công");
+        userRepository.save(user);
+    }
 
 
     private AddressDTO mapToResponse(Address address){

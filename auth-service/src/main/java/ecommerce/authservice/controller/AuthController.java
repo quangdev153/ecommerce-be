@@ -143,4 +143,34 @@ public class AuthController {
         return ApiResponse.success(null,"change-password-success");
     }
 
+    @PutMapping("/me")
+    public ApiResponse<Void> updateUser(@RequestHeader(name = "X-User-Id") Long userId,@RequestBody UserDTO request){
+        if(userId == null){
+            throw new BusinessException("userId-invalid");
+        }
+        userService.updateUser(userId,request);
+        return ApiResponse.success(null,"update-user-success");
+    }
+
+    @PutMapping("/me/avatar")
+    public ApiResponse<Void> updateAva(@RequestHeader(name="X-User-Id") Long userId, @RequestBody String url){
+        if(userId == null){
+            throw new BusinessException("userId-invalid");
+        }
+        userService.updateAva(userId,url);
+        return ApiResponse.success(null,"update-avatar-success");
+    }
+
+    @PutMapping("/me/password")
+    public ApiResponse<Void> updatePass(@RequestHeader(name = "X-User-Id") Long userId,Map<String,String> request){
+        String oldPassword = request.get("oldPassword");
+        String newPassword = request.get("newPassword");
+        if(oldPassword==null || newPassword==null || oldPassword.isEmpty() || newPassword.isEmpty()){
+            throw new BusinessException("old-password-invalid");
+        }
+        userService.updatePass(userId,oldPassword,newPassword);
+        return ApiResponse.success(null,"update-pass-success");
+    }
+
+
 }

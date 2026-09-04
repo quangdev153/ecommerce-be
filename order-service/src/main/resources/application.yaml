@@ -1,0 +1,33 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: postgres
+    password: 12345678
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+grpc:
+  client:
+    auth-service:
+      address: static://localhost:9091
+      negotiationType: plaintext
+
+    product-service:
+      address: static://localhost:9092
+      negotiationType: plaintext
+
+    cart-service:
+      address: static://localhost:9094
+      negotiationType: plaintext
+  server:
+    port: 9093
+
